@@ -398,6 +398,31 @@ main section:first-of-type, .article-hero {
     100% { transform: translateY(0px); }
 }
 
+.contact-toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #111;
+    color: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-2);
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 9999;
+}
+
+.contact-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.contact-toast.error {
+    background: #b71c1c;
+}
+
 .float-anim {
     animation: float 6s ease-in-out infinite;
 }

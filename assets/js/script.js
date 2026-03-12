@@ -76,4 +76,40 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // Contact form submission without redirect
+    const contactForm = document.getElementById('contactForm');
+    const contactToast = document.getElementById('contactToast');
+
+    const showContactToast = (message, isError = false) => {
+        if (!contactToast) return;
+        contactToast.textContent = message;
+        contactToast.classList.toggle('error', isError);
+        contactToast.classList.add('show');
+        setTimeout(() => contactToast.classList.remove('show'), 4000);
+    };
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const formData = new FormData(contactForm);
+
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    showContactToast('Thank you! Your message has been sent.');
+                    contactForm.reset();
+                } else {
+                    throw new Error('Failed to send message');
+                }
+            } catch (error) {
+                showContactToast('Something went wrong. Please try again.', true);
+            }
+        });
+    }
 });
